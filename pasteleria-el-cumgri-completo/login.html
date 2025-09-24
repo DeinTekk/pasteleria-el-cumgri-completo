@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - PASTELERIA EL CUMGRI</title>
+    <meta name="description" content="Inicia sesión en tu cuenta de PASTELERIA EL CUMGRI para acceder a tus pedidos y beneficios.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <h1>PASTELERIA EL CUMGRI</h1>
+                <span class="logo-subtitle">Rellenos con amor "Secretos de Bolivia"</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-secondary active">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-primary">Registrarse</a>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Formulario de Inicio de Sesión -->
+    <section class="section">
+        <div class="form-container">
+            <h1 class="text-center">Iniciar Sesión</h1>
+            <p class="text-center text-secondary">Accede a tu cuenta para gestionar tus pedidos y disfrutar de beneficios.</p>
+
+            <form id="formularioLogin" onsubmit="return procesarLogin(event)">
+                <div class="form-group">
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" class="form-control" 
+                           placeholder="tu@email.com" maxlength="100" 
+                           oninput="validarCampoTiempoReal(this, 'email')" required>
+                    <div class="error-message" id="error-email"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contrasena">Contraseña *</label>
+                    <input type="password" id="contrasena" name="contrasena" class="form-control" 
+                           placeholder="Tu contraseña" maxlength="10" 
+                           oninput="validarCampoTiempoReal(this, 'contrasena')" required>
+                    <div class="error-message" id="error-contrasena"></div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <a href="#" class="text-secondary">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-grande">
+                        Entrar
+                    </button>
+                    <p class="text-center mt-2">
+                        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PASTELERIA EL CUMGRI</h3>
+                <p>Rellenos con amor "Secretos de Bolivia"</p>
+                <p>Llevamos los auténticos sabores bolivianos a tu mesa con productos artesanales de la más alta calidad.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="index.html">Inicio</a></p>
+                <p><a href="productos.html">Productos</a></p>
+                <p><a href="nosotros.html">Nosotros</a></p>
+                <p><a href="blogs.html">Blogs</a></p>
+                <p><a href="contacto.html">Contacto</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <p><a href="productos.html?categoria=Tortas Cuadradas">Tortas Cuadradas</a></p>
+                <p><a href="productos.html?categoria=Tortas Circulares">Tortas Circulares</a></p>
+                <p><a href="productos.html?categoria=Postres Individuales">Postres Individuales</a></p>
+                <p><a href="productos.html?categoria=Productos Veganos">Productos Veganos</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 info@pasteleriaelcumgri.cl</p>
+                <p>📞 +56 9 1234 5678</p>
+                <p>📍 Hito Cajón, bolivia</p>
+                <p>🕒 Lun-Dom: 8:00 - 20:00</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 PASTELERIA EL CUMGRI. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras (Sidebar) -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Los items del carrito se cargarán dinámicamente -->
+        </div>
+        <div class="cart-total">
+            <div class="cart-total-price" id="cartTotal">Total: $0</div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedToCheckout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarContadorCarrito();
+            verificarSesionExistente();
+        });
+
+        // Verificar si ya hay una sesión activa
+        function verificarSesionExistente() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActualElCumgri') || 'null');
+            if (usuarioActual) {
+                // Si ya está logueado, redirigir al perfil
+                window.location.href = 'perfil.html';
+            }
+        }
+
+        // Procesar login
+        function procesarLogin(event) {
+            event.preventDefault();
+            
+            // Limpiar errores previos
+            limpiarErrores();
+            
+            // Obtener datos del formulario
+            const email = document.getElementById('email').value.trim();
+            const contrasena = document.getElementById('contrasena').value;
+            
+            // Validaciones básicas
+            if (!email || !contrasena) {
+                mostrarMensajeError('Por favor completa todos los campos');
+                return false;
+            }
+            
+            // Verificar acceso de administrador
+            if (email === 'admin@cumgri.com' && contrasena === 'admin123') {
+                // Crear sesión de administrador
+                const adminUser = {
+                    id: 'admin',
+                    email: 'admin@cumgri.com',
+                    nombre: 'Administrador',
+                    apellidos: 'Sistema',
+                    rol: 'admin',
+                    ultimaConexion: new Date().toISOString()
+                };
+                
+                localStorage.setItem('usuarioActualElCumgri', JSON.stringify(adminUser));
+                mostrarMensajeExito('¡Bienvenido Administrador! Redirigiendo al panel...');
+                
+                setTimeout(() => {
+                    window.location.href = 'admin/index.html';
+                }, 1500);
+                
+                return false;
+            }
+            
+            // Buscar usuario en localStorage
+            const usuarios = JSON.parse(localStorage.getItem('usuariosElCumgri') || '[]');
+            const usuario = usuarios.find(u => u.email === email && u.contrasena === contrasena);
+            
+            if (!usuario) {
+                mostrarError('email', 'Credenciales incorrectas');
+                mostrarError('contrasena', 'Credenciales incorrectas');
+                mostrarMensajeError('Email o contraseña incorrectos');
+                return false;
+            }
+            
+            // Actualizar última conexión
+            usuario.ultimaConexion = new Date().toISOString();
+            
+            // Guardar usuario actual en localStorage
+            localStorage.setItem('usuarioActualElCumgri', JSON.stringify(usuario));
+            
+            // Actualizar en la lista de usuarios
+            const indiceUsuario = usuarios.findIndex(u => u.id === usuario.id);
+            if (indiceUsuario !== -1) {
+                usuarios[indiceUsuario] = usuario;
+                localStorage.setItem('usuariosElCumgri', JSON.stringify(usuarios));
+            }
+            
+            // Mostrar mensaje de éxito
+            mostrarMensajeExito('¡Bienvenido! Redirigiendo a tu perfil...');
+            
+            // Redirigir al perfil después de 1.5 segundos
+            setTimeout(() => {
+                window.location.href = 'perfil.html';
+            }, 1500);
+            
+            return false;
+        }
+
+        // Funciones auxiliares
+        function limpiarErrores() {
+            const errores = document.querySelectorAll('.error-message');
+            errores.forEach(error => error.textContent = '');
+            
+            const campos = document.querySelectorAll('.form-control');
+            campos.forEach(campo => campo.classList.remove('error'));
+        }
+
+        function mostrarError(campo, mensaje) {
+            const errorElement = document.getElementById(`error-${campo}`);
+            const campoElement = document.getElementById(campo);
+            
+            if (errorElement) errorElement.textContent = mensaje;
+            if (campoElement) campoElement.classList.add('error');
+        }
+
+        function mostrarMensajeExito(mensaje) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'mensaje-exito';
+            messageDiv.textContent = mensaje;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 5px;
+                z-index: 10000;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(messageDiv)) {
+                    document.body.removeChild(messageDiv);
+                }
+            }, 3000);
+        }
+
+        function mostrarMensajeError(mensaje) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'mensaje-error';
+            messageDiv.textContent = mensaje;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #f44336;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 5px;
+                z-index: 10000;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(messageDiv)) {
+                    document.body.removeChild(messageDiv);
+                }
+            }, 3000);
+        }
+    </script>
+
+    <style>
+        .active {
+            color: var(--color-chocolate) !important;
+            font-weight: 700;
+        }
+
+        .form-control.error {
+            border-color: #f44336;
+            background-color: #ffebee;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-chocolate);
+            color: var(--color-chocolate);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-chocolate);
+            color: white;
+        }
+
+
+    </style>
+</body>
+</html>

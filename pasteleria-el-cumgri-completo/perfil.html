@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - PASTELERIA EL CUMGRI</title>
+    <meta name="description" content="Gestiona tu información personal y preferencias de compra en PASTELERIA EL CUMGRI.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <h1>PASTELERIA EL CUMGRI</h1>
+                <span class="logo-subtitle">Rellenos con amor "Secretos de Bolivia"</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="perfil.html" class="btn btn-secondary active">Mi Perfil</a>
+                <a href="#" onclick="cerrarSesion()" class="btn btn-outline">Cerrar Sesión</a>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido del Perfil -->
+    <section class="section">
+        <div class="container">
+            <h1 class="text-center">Mi Perfil</h1>
+            <p class="text-center text-secondary">Gestiona tu información personal y preferencias de compra</p>
+
+            <!-- Tabs de navegación -->
+            <div class="profile-tabs">
+                <button class="tab-button active" onclick="mostrarTab('informacion')">Información Personal</button>
+                <button class="tab-button" onclick="mostrarTab('preferencias')">Preferencias de Compra</button>
+                <button class="tab-button" onclick="mostrarTab('historial')">Historial de Pedidos</button>
+                <button class="tab-button" onclick="mostrarTab('descuentos')">Mis Descuentos</button>
+            </div>
+
+            <!-- Tab: Información Personal -->
+            <div id="tab-informacion" class="tab-content active">
+                <div class="form-container">
+                    <h2>Información Personal</h2>
+                    
+                    <form id="formularioActualizarPerfil" onsubmit="return actualizarPerfil(event)">
+                        <!-- Información básica -->
+                        <div class="form-section">
+                            <h3>Datos Básicos</h3>
+                            
+                            <div class="form-group">
+                                <label for="runPerfil">RUN</label>
+                                <input type="text" id="runPerfil" name="run" class="form-control" readonly>
+                                <small class="text-secondary">El RUN no se puede modificar</small>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombrePerfil">Nombre *</label>
+                                    <input type="text" id="nombrePerfil" name="nombre" class="form-control" 
+                                           placeholder="Tu nombre" maxlength="50" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="apellidosPerfil">Apellidos *</label>
+                                    <input type="text" id="apellidosPerfil" name="apellidos" class="form-control" 
+                                           placeholder="Tus apellidos" maxlength="100" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailPerfil">Correo Electrónico</label>
+                                <input type="email" id="emailPerfil" name="email" class="form-control" readonly>
+                                <small class="text-secondary">El correo no se puede modificar</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fechaNacimientoPerfil">Fecha de Nacimiento</label>
+                                <input type="date" id="fechaNacimientoPerfil" name="fechaNacimiento" class="form-control">
+                                <small class="text-secondary">Necesario para descuentos por edad</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefonoPerfil">Teléfono</label>
+                                <input type="tel" id="telefonoPerfil" name="telefono" class="form-control" 
+                                       placeholder="+56 9 1234 5678" maxlength="15">
+                            </div>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="form-section">
+                            <h3>Ubicación</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="regionPerfil">Región *</label>
+                                    <select id="regionPerfil" name="region" class="form-control" onchange="cargarComunasPerfil()" required>
+                                        <option value="">Seleccionar región</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="comunaPerfil">Comuna *</label>
+                                    <select id="comunaPerfil" name="comuna" class="form-control" required>
+                                        <option value="">Seleccionar comuna</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="direccionPerfil">Dirección *</label>
+                                <textarea id="direccionPerfil" name="direccion" class="form-control" 
+                                          placeholder="Tu dirección completa" maxlength="300" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Actualizar Información</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelarEdicion()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: Preferencias de Compra -->
+            <div id="tab-preferencias" class="tab-content">
+                <div class="form-container">
+                    <h2>Preferencias de Compra</h2>
+                    
+                    <form id="formularioPreferencias" onsubmit="return actualizarPreferencias(event)">
+                        <!-- Categorías favoritas -->
+                        <div class="form-section">
+                            <h3>Categorías Favoritas</h3>
+                            <p class="text-secondary">Selecciona tus categorías de productos favoritas para recibir recomendaciones personalizadas</p>
+                            
+                            <div class="checkbox-grid">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="categoriasFavoritas" value="Tortas Cuadradas">
+                                    <span class="checkmark"></span>
+                                    Tortas Cuadradas
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="categoriasFavoritas" value="Tortas Circulares">
+                                    <span class="checkmark"></span>
+                                    Tortas Circulares
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="categoriasFavoritas" value="Postres Individuales">
+                                    <span class="checkmark"></span>
+                                    Postres Individuales
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="categoriasFavoritas" value="Productos Veganos">
+                                    <span class="checkmark"></span>
+                                    Productos Veganos
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Preferencias de sabor -->
+                        <div class="form-section">
+                            <h3>Preferencias de Sabor</h3>
+                            
+                            <div class="form-group">
+                                <label for="saboresFavoritos">Sabores Favoritos</label>
+                                <select id="saboresFavoritos" name="saboresFavoritos" class="form-control" multiple>
+                                    <option value="chocolate">Chocolate</option>
+                                    <option value="vainilla">Vainilla</option>
+                                    <option value="fresa">Fresa</option>
+                                    <option value="manjar">Manjar</option>
+                                    <option value="frutas">Frutas</option>
+                                    <option value="cafe">Café</option>
+                                    <option value="limon">Limón</option>
+                                </select>
+                                <small class="text-secondary">Mantén presionado Ctrl (Cmd en Mac) para seleccionar múltiples opciones</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rangoPrecios">Rango de Precios Preferido</label>
+                                <select id="rangoPrecios" name="rangoPrecios" class="form-control">
+                                    <option value="">Sin preferencia</option>
+                                    <option value="0-30000">$0 - $30.000</option>
+                                    <option value="30000-50000">$30.000 - $50.000</option>
+                                    <option value="50000-80000">$50.000 - $80.000</option>
+                                    <option value="80000+">Más de $80.000</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Notificaciones -->
+                        <div class="form-section">
+                            <h3>Notificaciones</h3>
+                            
+                            <div class="checkbox-grid">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="notificaciones" value="promociones" checked>
+                                    <span class="checkmark"></span>
+                                    Recibir promociones y ofertas especiales
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="notificaciones" value="nuevos-productos" checked>
+                                    <span class="checkmark"></span>
+                                    Notificar sobre nuevos productos
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="notificaciones" value="cumpleanos">
+                                    <span class="checkmark"></span>
+                                    Recordatorio de cumpleaños (ofertas especiales)
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="notificaciones" value="newsletter">
+                                    <span class="checkmark"></span>
+                                    Newsletter con recetas y consejos
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar Preferencias</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: Historial de Pedidos -->
+            <div id="tab-historial" class="tab-content">
+                <div class="form-container">
+                    <h2>Historial de Pedidos</h2>
+                    <p class="text-secondary">Revisa tus pedidos anteriores y realiza nuevas compras</p>
+                    
+                    <div id="historialPedidos" class="historial-container">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Mis Descuentos -->
+            <div id="tab-descuentos" class="tab-content">
+                <div class="form-container">
+                    <h2>Mis Descuentos Activos</h2>
+                    <p class="text-secondary">Descuentos y beneficios disponibles en tu cuenta</p>
+                    
+                    <div id="descuentosActivos" class="descuentos-container">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PASTELERIA EL CUMGRI</h3>
+                <p>Rellenos con amor "Secretos de Bolivia"</p>
+                <p>Llevamos los auténticos sabores bolivianos a tu mesa con productos artesanales de la más alta calidad.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="index.html">Inicio</a></p>
+                <p><a href="productos.html">Productos</a></p>
+                <p><a href="nosotros.html">Nosotros</a></p>
+                <p><a href="blogs.html">Blogs</a></p>
+                <p><a href="contacto.html">Contacto</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <p><a href="productos.html?categoria=Tortas Cuadradas">Tortas Cuadradas</a></p>
+                <p><a href="productos.html?categoria=Tortas Circulares">Tortas Circulares</a></p>
+                <p><a href="productos.html?categoria=Postres Individuales">Postres Individuales</a></p>
+                <p><a href="productos.html?categoria=Productos Veganos">Productos Veganos</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 info@pasteleriaelcumgri.cl</p>
+                <p>📞 +56 9 1234 5678</p>
+                <p>📍 Hito Cajón, bolivia</p>
+                <p>🕒 Lun-Dom: 8:00 - 20:00</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 PASTELERIA EL CUMGRI. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras (Sidebar) -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Los items del carrito se cargarán dinámicamente -->
+        </div>
+        <div class="cart-total">
+            <div class="cart-total-price" id="cartTotal">Total: $0</div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="proceedToCheckout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/productos.js"></script>
+    <script src="data/regiones.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/perfil.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Inicializar página de perfil
+        document.addEventListener('DOMContentLoaded', function() {
+            verificarSesion();
+            cargarRegiones();
+            cargarDatosPerfil();
+            cargarPreferencias();
+            cargarHistorialPedidos();
+            cargarDescuentosActivos();
+            actualizarContadorCarrito();
+        });
+
+        // Verificar si el usuario está logueado
+        function verificarSesion() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActualElCumgri') || 'null');
+            if (!usuarioActual) {
+                alert('Debes iniciar sesión para acceder a tu perfil');
+                window.location.href = 'login.html';
+                return;
+            }
+        }
+
+        // Cerrar sesión
+        function cerrarSesion() {
+            if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+                localStorage.removeItem('usuarioActualElCumgri');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+
+    <style>
+        .profile-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--color-texto-secundario);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: var(--color-chocolate);
+            border-bottom-color: var(--color-chocolate);
+            font-weight: 600;
+        }
+
+        .tab-button:hover {
+            color: var(--color-chocolate);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .historial-container, .descuentos-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .pedido-item, .descuento-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pedido-numero {
+            font-weight: 600;
+            color: var(--color-chocolate);
+        }
+
+        .pedido-fecha {
+            color: var(--color-texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        .pedido-estado {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .estado-entregado {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .estado-pendiente {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .descuento-activo {
+            border-left: 4px solid var(--color-rosa-suave);
+        }
+
+        .descuento-vencido {
+            opacity: 0.6;
+            border-left: 4px solid #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .profile-tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-button {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</body>
+</html>
